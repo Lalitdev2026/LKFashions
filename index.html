@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LK Fashions | Editorial Boutique</title>
+    
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts: Luxury Pairing -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;600;700&family=Cookie&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. GLOBAL SETTINGS --- */
+        :root {
+            --accent: #ca1515;
+            --dark: #111111;
+            --cream: #fdfaf7;
+            --soft-pink: #fbdce2;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            color: var(--dark); 
+            background-color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .premium-serif { font-family: 'Cormorant Garamond', serif; }
+
+        /* --- 2. NAVIGATION --- */
+        .navbar { border-bottom: 1px solid #eee; padding: 20px 0; background: rgba(255,255,255,0.98) !important; backdrop-filter: blur(10px); }
+        .nav-link { 
+            font-weight: 700; font-size: 11px; letter-spacing: 1.5px; 
+            text-transform: uppercase; color: var(--dark) !important; padding: 10px 15px !important;
+            transition: var(--transition);
+        }
+        .nav-link:hover { color: var(--accent) !important; }
+
+        /* --- 3. HERO GRID (ASHION GRID) --- */
+        .ashion-grid { 
+            display: grid; grid-template-columns: repeat(4, 1fr); 
+            grid-template-rows: repeat(2, 350px); gap: 15px; margin: 20px 0;
+        }
+        .grid-item { position: relative; background-size: cover; background-position: center; overflow: hidden; text-decoration: none; border-radius: 4px; }
+        .item-1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+        
+        .grid-item::after {
+            content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.1); transition: var(--transition);
+        }
+        .grid-item:hover::after { background: rgba(0,0,0,0.3); }
+
+        .content-box { 
+            position: absolute; bottom: 30px; left: 30px; z-index: 2;
+            background: rgba(255,255,255,0.9); padding: 25px; 
+            min-width: 220px; transition: var(--transition);
+        }
+        .content-box h2 { font-size: 32px; margin-bottom: 5px; color: var(--dark); }
+        .shop-btn { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent); color: var(--dark); padding-bottom: 2px; }
+
+        /* --- 4. CATEGORY CIRCLES --- */
+        .circle-cat { background: var(--cream); padding: 80px 0; }
+        .circle-img { 
+            width: 160px; height: 160px; border-radius: 50%; object-fit: cover; 
+            border: 4px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: var(--transition);
+        }
+        .circle-item:hover .circle-img { transform: translateY(-10px) scale(1.05); border-color: var(--accent); }
+
+        /* --- 5. PRODUCT CARDS --- */
+        .category-card { 
+            border-radius: 0; border: none; overflow: hidden; background: #fff;
+            transition: var(--transition); box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .category-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .tall-card { height: 500px; }
+        .short-card { height: 240px; }
+        .image-contain { object-fit: contain !important; padding: 30px; background: #f9f9f9; }
+
+        /* --- 6. BEST SELLERS --- */
+        .product-img-wrapper { 
+            position: relative; overflow: hidden; background: #f4f4f4; border-radius: 8px;
+        }
+        .product-img-wrapper img { transition: transform 0.8s ease; width: 100%; height: 400px; object-fit: cover; }
+        .product-card:hover img { transform: scale(1.1); }
+
+        /* --- 7. EDITORIAL & GALLERY --- */
+        .editorial-banner { 
+            height: 70vh; background: fixed center/cover url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1470');
+            display: flex; align-items: center; justify-content: center;
+        }
+        .editorial-box { background: #fff; padding: 80px; text-align: center; max-width: 600px; }
+        
+        .gallery-grid img { border-radius: 0; height: 100%; width: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-grid img:hover { filter: grayscale(1); }
+
+                /* --- Features Banner (Overlapping) --- */
+        .features-wrapper { margin-top: 10px; position: relative; z-index: 10; }
+        .features-box {
+            background: #fff;
+            border-radius: 100px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .icon-box {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: #fff; margin-bottom: 10px;
+        }
+
+        /* --- Footer --- */
+        footer { background: #111; color: #fff; padding: 80px 0 40px; }
+        .footer-link { color: #888; text-decoration: none; transition: 0.3s; }
+        .footer-link:hover { color: var(--accent); }
+
+
+        /* --- 8. RESPONSIVE FIXES --- */
+        @media (max-width: 992px) {
+            .ashion-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .item-1 { grid-column: span 2; height: 450px; }
+            .editorial-banner { background-attachment: scroll; height: 500px; }
+            .features-box { border-radius: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CSS Global State Holders -->
+    <input type="checkbox" id="wish1" class="state-trigger wish-check" style="display:none">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">LK FASHIONS<span class="text-danger">.</span></a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <i class="bi bi-list fs-1"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/womens.html">Women's</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/mens.html">Men's</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Kids.html">Kids</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/COSMETICS.HTML">Cosmetics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/ACCESSORIES.HTML">Accessories</a></li>
+                </ul>
+            </div>
+
+            <div class="d-none d-lg-flex align-items-center gap-3">
+                <a href="#" class="text-dark fs-5"><i class="bi bi-search"></i></a>
+                <div class="position-relative">
+                    <i class="bi bi-heart fs-5"></i>
+                    <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle" style="font-size: 8px;">0</span>
+                </div>
+                <div class="position-relative">
+                    <i class="bi bi-bag fs-5"></i>
+                    <span class="badge rounded-pill bg-dark position-absolute top-0 start-100 translate-middle" style="font-size: 8px;">2</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Grid Section -->
+    <section id="home" class="container-fluid px-lg-5">
+        <div class="ashion-grid">
+            <a href="/womens.html" class="grid-item item-1" style="background-image: url('/images/grid/womens.png');">
+                <div class="content-box">
+                    <h2 class="premium-serif">Women’s Luxury</h2>
+                    <span class="shop-btn">Explore Collection</span>
+                </div>
+            </a>
+            <a href="/mens.html" class="grid-item" style="background-image: url('/images/grid/mens.png');">
+                <div class="content-box py-2 px-3">
+                    <h2 class="fs-4">Men’s Editorial</h2>
+                    <span class="shop-btn">Shop Now</span>
+                </div>
+            </a>
+            <a href="/Kids.html" class="grid-item" style="background-image: url('/images/grid/kids.png');">
+                <div class="content-box py-2 px-3">
+                    <h2 class="fs-4">Kid’s Edition</h2>
+                    <span class="shop-btn">Shop Now</span>
+                </div>
+            </a>
+            <a href="/COSMETICS.HTML" class="grid-item" style="background-image: url('/images/grid/cosmetics.png');">
+                <div class="content-box py-2 px-3">
+                    <h2 class="fs-4">Beauty</h2>
+                    <span class="shop-btn">Shop Now</span>
+                </div>
+            </a>
+            <a href="/ACCESSORIES.HTML" class="grid-item" style="background-image: url('/images/grid/accessories.png');">
+                <div class="content-box py-2 px-3">
+                    <h2 class="fs-4">Accessories</h2>
+                    <span class="shop-btn">Shop Now</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Best Sellers Header -->
+    <section id="shop-women" class="py-5 text-center">
+        <div class="container">
+            <h6 class="text-danger fw-bold letter-spacing-2 mb-2">NEW ARRIVALS</h6>
+            <h2 class="display-5 fw-bold mb-5">Curated For You</h2>
+            
+            <div class="row g-4">
+                <div class="col-6 col-md-3 circle-item">
+                    <img src="/images/womens/Puff Sleeve Satin Dress.avif" class="circle-img mb-3">
+                    <h6 class="text-uppercase fw-bold">Dresses</h6>
+                </div>
+                <div class="col-6 col-md-3 circle-item">
+                    <img src="/images/womens/Classic Cat-Eye Frames.jfif" class="circle-img mb-3">
+                    <h6 class="text-uppercase fw-bold">Outerwear</h6>
+                </div>
+                <div class="col-6 col-md-3 circle-item">
+                    <img src="/images/accessories/purse.jfif" class="circle-img mb-3">
+                    <h6 class="text-uppercase fw-bold">Leather</h6>
+                </div>
+                <div class="col-6 col-md-3 circle-item">
+                    <img src="/images/accessories/bagpack.jfif" class="circle-img mb-3">
+                    <h6 class="text-uppercase fw-bold">Essentials</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section id="accessories" class="categories-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Shop By Categories</h2>
+            <div class="row g-4 grid-wrapper">
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card tall-card">
+                        <img src="/images/cat1.jpg" class="w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 d-flex flex-column gap-4">
+                    <div class="category-card short-card">
+                        <img src="/images/cat3.png" width="420px"  image-contain">
+                    </div>
+                    <div class="category-card short-card">
+                        <img src="/images/cat2.png" width="430px" image-contain">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-8 mx-auto">
+                    <div class="category-card tall-card">
+                        <img src="/images/cat4.jpg" class="w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Parallax -->
+    <section class="editorial-banner">
+        <div class="editorial-box" data-aos="zoom-in">
+            <h6 class="text-uppercase text-danger fw-bold ls-2">Summer 2026</h6>
+            <h2 class="display-4 fw-bold">Art of Minimalism</h2>
+            <p class="text-muted mb-4">Discover a collection where every stitch tells a story of elegance and restraint. Designed for the modern individual.</p>
+            <a href="#" class="btn btn-dark rounded-0 px-5 py-3 text-uppercase fw-bold">Explore the Lookbook</a>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section id="shop-men" class="best-seller-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Season's Best Sellers</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 product-card">
+                    <div class="product-img-wrapper mb-3">
+                        <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=600">
+                    </div>
+                    <h5 class="fw-bold mb-1">Modern Tailored Jacket</h5>
+                    <p class="text-muted small">LK Boutique</p>
+                    <h6 class="fw-bold">$450.00</h6>
+                </div>
+                <div class="col-lg-4 col-md-6 product-card">
+                    <div class="product-img-wrapper mb-3">
+                        <img src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?q=80&w=600">
+                    </div>
+                    <h5 class="fw-bold mb-1">Minimalist Wool Sweater</h5>
+                    <p class="text-muted small">LK Essentials</p>
+                    <h6 class="fw-bold">$220.00</h6>
+                </div>
+                <div class="col-lg-4 col-md-6 product-card">
+                    <div class="product-img-wrapper mb-3">
+                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=600">
+                    </div>
+                    <h5 class="fw-bold mb-1">Casual Slim Trousers</h5>
+                    <p class="text-muted small">LK Men</p>
+                    <h6 class="fw-bold">$180.00</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Editorial Gallery</h2>
+            <div class="row g-2 gallery-grid">
+                <div class="col-md-4"><img src="/images/gallary1.jfif"></div>
+                <div class="col-md-4"><img src="/images/gallary2"></div>
+                <div class="col-md-4"><img src="/images/gallary3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Banner -->
+    <div class="container features-wrapper">
+        <div class="features-box">
+            <div class="row text-center gy-4">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <div class="icon-box bg-primary"><i class="bi bi-truck"></i></div>
+                        <div class="text-start">
+                            <h6 class="mb-0 fw-bold">Free Shipping</h6>
+                            <p class="small text-muted mb-0">On orders over $150</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <div class="icon-box bg-danger"><i class="bi bi-arrow-repeat"></i></div>
+                        <div class="text-start">
+                            <h6 class="mb-0 fw-bold">Easy Returns</h6>
+                            <p class="small text-muted mb-0">30-day money back</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <div class="icon-box bg-success"><i class="bi bi-shield-check"></i></div>
+                        <div class="text-start">
+                            <h6 class="mb-0 fw-bold">Secure Payment</h6>
+                            <p class="small text-muted mb-0">100% secure checkout</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section class="subscribe-section py-5">
+        <div class="container bg-light rounded-5 overflow-hidden">
+            <div class="row align-items-center">
+                <div class="col-lg-5 p-0">
+                    <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?q=80&w=800" class="w-100">
+                </div>
+                <div class="col-lg-7 p-5">
+                    <h2 class="display-5 fw-bold mb-4">Stay Ahead of Fashion</h2>
+                    <p class="text-muted mb-4">Join our inner circle for early access to sales and exclusive editorial drops.</p>
+                    <div class="d-flex border-bottom border-dark pb-2">
+                        <input type="email" class="form-control border-0 bg-transparent shadow-none" placeholder="Enter your email">
+                        <button class="btn btn-dark rounded-0 px-4">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-md-4">
+                    <h4 class="fw-bold mb-4">LK FASHIONS.</h4>
+                    <p class="text-secondary">Premium editorial style for the modern individual. Redefining silhouettes since 2026.</p>
+                    <div class="d-flex gap-3 fs-5">
+                        <i class="bi bi-instagram"></i>
+                        <i class="bi bi-facebook"></i>
+                        <i class="bi bi-twitter-x"></i>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 offset-md-2">
+                    <h6 class="fw-bold mb-4">SHOP</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="womens.html" class="footer-link">Women</a></li>
+                        <li><a href="mens.html" class="footer-link">Men</a></li>
+                        <li><a href="kids.html" class="footer-link">Kids</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6 class="fw-bold mb-4">HELP</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Shipping</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-secondary small">&copy; 2026 LK FASHIONS. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+</body>
+</html>
