@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids' Collection | LK Fashions</title>
+    
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts: Luxury Pairing -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ca1515;
+            --dark: #111111;
+            --cream: #fdfaf7;
+            --soft-pink: #fbdce2;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            color: var(--dark); 
+            background-color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .premium-serif { font-family: 'Cormorant Garamond', serif; }
+        /* --- 2. NAVIGATION --- */
+        .navbar { border-bottom: 1px solid #eee; padding: 20px 0; background: rgba(255,255,255,0.98) !important; backdrop-filter: blur(10px); }
+        .nav-link { 
+            font-weight: 700; font-size: 11px; letter-spacing: 1.5px; 
+            text-transform: uppercase; color: var(--dark) !important; padding: 10px 15px !important;
+            transition: var(--transition);
+        }
+        .nav-link:hover { color: var(--accent) !important; }
+
+
+        /* --- Page Header / Breadcrumb --- */
+        .breadcrumb-option { padding: 30px 0; background: var(--light-grey); border-bottom: 1px solid #ebebeb; }
+        .breadcrumb__text h4 { font-family: 'Playfair Display', serif; font-weight: 700; text-transform: uppercase; font-size: 1.5rem; }
+        .breadcrumb__links a { color: var(--dark); text-decoration: none; font-size: 13px; font-weight: 500; }
+        .breadcrumb__links span { color: #b7b7b7; font-size: 13px; }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at 70% 40%, #eef2ff 0%, #ffffff 70%);
+            position: relative;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 7vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+        .text-theme { color: var(--accent); }
+        .hero-text { color: #666; font-size: 1.1rem; max-width: 450px; margin-bottom: 40px; }
+        
+        .btn-theme {
+            background-color: var(--accent);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            box-shadow: 0 10px 20px rgba(246, 60, 101, 0.2);
+            transition: var(--transition);
+        }
+        .btn-theme:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(246, 60, 101, 0.3); color: #fff; }
+
+        .hero-img {
+            max-width: 100%;
+            border-radius: 20px;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+            transition: var(--transition);
+        }
+
+        /* --- Sidebar --- */
+        .sidebar__title { 
+            font-family: 'Playfair Display', serif;
+            font-weight: 700; font-size: 1.2rem; 
+            border-bottom: 2px solid var(--accent); 
+            display: inline-block; margin-bottom: 25px; 
+        }
+        .sidebar__list { list-style: none; padding: 0; }
+        .sidebar__list li a { 
+            color: #555; text-decoration: none; font-size: 14px; 
+            display: block; padding: 10px 0; transition: var(--transition); 
+        }
+        .sidebar__list li a:hover { color: var(--accent); padding-left: 8px; }
+
+        /* --- Product Grid --- */
+        .product-item { margin-bottom: 50px; transition: var(--transition); }
+        .product__img { 
+            position: relative; overflow: hidden; background: var(--light-grey); 
+            height: 420px; border-radius: 12px;
+        }
+        .product__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+        .product-item:hover .product__img img { transform: scale(1.1); }
+        
+        .label { 
+            position: absolute; top: 20px; left: 20px; font-size: 10px; 
+            color: #fff; padding: 4px 12px; text-transform: uppercase; 
+            font-weight: 800; z-index: 2; border-radius: 2px;
+        }
+        .label.new { background: var(--dark); }
+        .label.sale { background: var(--accent); }
+
+        .product__hover { 
+            position: absolute; bottom: -60px; left: 0; width: 100%; 
+            display: flex; justify-content: center; gap: 12px;
+            transition: var(--transition); padding-bottom: 30px;
+        }
+        .product-item:hover .product__hover { bottom: 0; }
+        
+        .icon-btn { 
+            width: 48px; height: 48px; background: #fff; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+            color: var(--dark); box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+            text-decoration: none; transition: var(--transition);
+        }
+        .icon-btn:hover { background: var(--accent); color: #fff; transform: translateY(-5px); }
+
+        .product__text { padding-top: 20px; }
+        .product__text h6 { font-weight: 700; font-size: 16px; margin-bottom: 8px; color: var(--dark); }
+        .product__price { font-weight: 800; font-size: 17px; color: var(--dark); }
+        .old-price { text-decoration: line-through; color: #bbb; margin-right: 10px; font-weight: 400; font-size: 14px; }
+
+        /* --- Footer --- */
+        footer { background: #111; color: #fff; padding: 80px 0 40px; }
+        .footer-link { color: #888; text-decoration: none; transition: 0.3s; }
+        .footer-link:hover { color: var(--accent); }
+        
+        @media (max-width: 991px) {
+            .hero-section { text-align: center; padding: 60px 0; }
+            .hero-text { margin: 0 auto 30px; }
+            .product__img { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">LK FASHIONS<span class="text-danger">.</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <i class="bi bi-list fs-1"></i>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                <div class="navbar-nav gap-lg-3">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="womens.html">Women’s</a>
+                    <a class="nav-link" href="mens.html">Men’s</a>
+                    <a class="nav-link active-page" href="kids.html">Kid’s</a>
+                    <a class="nav-link" href="cosmetics.html">Cosmetics</a>
+                    <a class="nav-link" href="accessories.html">Accessories</a>
+                </div>
+            </div>
+            <div class="d-none d-lg-flex align-items-center gap-4">
+                <i class="bi bi-search fs-5"></i>
+                <div class="position-relative">
+                    <i class="bi bi-heart fs-5"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 8px;">2</span>
+                </div>
+                <i class="bi bi-bag fs-5"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-option">
+        <div class="container">
+            <div class="breadcrumb__text">
+                <h4>Kid's New Season</h4>
+                <div class="breadcrumb__links">
+                    <a href="index.html">Home</a>
+                    <i class="bi bi-chevron-right mx-2" style="font-size: 10px;"></i>
+                    <span>Kids Collection</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="hero-title">
+                        Playful <span class="text-theme">Elegance</span><br>
+                        For Little Icons.
+                    </h1>
+                    <p class="hero-text">
+                        Designed for adventures and special moments. Discover our ethically sourced, premium cotton collection for the next generation.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#shop-grid" class="btn btn-dark rounded-pill px-5 py-3 fw-bold">SHOP NOW</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=1000" alt="Kids Fashion" class="hero-img img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shop Grid -->
+    <section id="shop-start" class="shop py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3 pe-lg-5">
+                    <div class="mb-5">
+                        <div class="sidebar__title">Age Group</div>
+                        <ul class="sidebar__list">
+                            <li><a href="#">Newborn (0-12M)</a></li>
+                            <li><a href="#">Toddler (1-4Y)</a></li>
+                            <li><a href="#">Junior (5-10Y)</a></li>
+                            <li><a href="#">Teen (11-16Y)</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-5">
+                        <div class="sidebar__title">Shop By</div>
+                        <ul class="sidebar__list">
+                            <li><a href="#">Seasonal Outerwear</a></li>
+                            <li><a href="#">Organic Basics</a></li>
+                            <li><a href="#">Formal Miniature</a></li>
+                            <li><a href="#">Accessories & Shoes</a></li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-light rounded-4 text-center">
+                        <h6 class="fw-bold mb-2">Kids Newsletter</h6>
+                        <p class="small text-muted">Updates on mini drops.</p>
+                        <input type="text" class="form-control form-control-sm mb-3 text-center" placeholder="Parent's email">
+                        <button class="btn btn-dark btn-sm w-100">SUBSCRIBE</button>
+                    </div>
+                </div>
+
+                <!-- Product Listing -->
+                <div class="col-lg-9">
+                    <div class="row g-4">
+                        <!-- Product 1 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item text-center">
+                                <div class="product__img">
+                                    <span class="label new">New Arrival</span>
+                                    <img src="/images/kids/Toddler Cotton Dungarees.jpg" alt="Dungarees">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Linen Blend Dungarees</h6>
+                                    <div class="product__price">$35.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item text-center">
+                                <div class="product__img">
+                                    <span class="label sale">Sale -30%</span>
+                                    <img src="/images/kids/Kids Denim Jacket.jpg" alt="Jacket">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Vintage Denim Jacket</h6>
+                                    <div class="product__price"><span class="old-price">$55.00</span>$39.90</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item text-center">
+                                <div class="product__img">
+                                    <img src="/images/kids/Summer Pattern Dress.jpg" alt="Dress">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Summer Blossom Dress</h6>
+                                    <div class="product__price">$28.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item text-center">
+                                <div class="product__img">
+                                    <img src="/images/kids/Kids Urban Sneakers.avif" alt="Sneakers">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Kids Urban Trainers</h6>
+                                    <div class="product__price">$48.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item text-center">
+                                <div class="product__img">
+                                    <img src="/images/kids/Mini Gentleman Suit.avif" alt="Formal">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Mini Gentleman Suit</h6>
+                                    <div class="product__price">$85.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item text-center">
+                                <div class="product__img">
+                                    <img src="/images/kids/Organic Cotton Pajamas.avif" alt="Pajamas">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Organic Sleep Set</h6>
+                                    <div class="product__price">$24.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-md-4">
+                    <h4 class="fw-bold mb-4">LK FASHIONS.</h4>
+                    <p class="text-secondary">Premium editorial style for the modern individual. Redefining silhouettes since 2026.</p>
+                    <div class="d-flex gap-3 fs-5">
+                        <i class="bi bi-instagram"></i>
+                        <i class="bi bi-facebook"></i>
+                        <i class="bi bi-twitter-x"></i>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 offset-md-2">
+                    <h6 class="fw-bold mb-4">SHOP</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="womens.html" class="footer-link">Women</a></li>
+                        <li><a href="mens.html" class="footer-link">Men</a></li>
+                        <li><a href="kids.html" class="footer-link">Kids</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6 class="fw-bold mb-4">HELP</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Shipping</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-secondary small">&copy; 2026 LK FASHIONS. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

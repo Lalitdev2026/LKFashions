@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetics & Beauty | LK Fashions</title>
+    
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ca1515;
+            --dark: #111111;
+            --cream: #fdfaf7;
+            --soft-pink: #fbdce2;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+       body { 
+            font-family: 'Montserrat', sans-serif; 
+            color: var(--dark); 
+            background-color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .premium-serif { font-family: 'Cormorant Garamond', serif; }
+
+         /* --- 2. NAVIGATION --- */
+        .navbar { border-bottom: 1px solid #eee; padding: 20px 0; background: rgba(255,255,255,0.98) !important; backdrop-filter: blur(10px); }
+        .nav-link { 
+            font-weight: 700; font-size: 11px; letter-spacing: 1.5px; 
+            text-transform: uppercase; color: var(--dark) !important; padding: 10px 15px !important;
+            transition: var(--transition);
+        }
+        .nav-link:hover { color: var(--accent) !important; }
+
+
+        /* --- Luxury Cosmetics Hero --- */
+        .hero-section {
+            padding: 100px 0;
+            background: linear-gradient(to right, #fff5f6 0%, #ffffff 100%);
+            overflow: hidden;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-text { color: #666; font-size: 1.1rem; max-width: 450px; margin-bottom: 35px; }
+        
+        .btn-luxury {
+            background: var(--text);
+            color: #fff;
+            padding: 16px 45px;
+            border-radius: 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            border: none;
+        }
+        .btn-luxury:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
+
+        .hero-img { 
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.08));
+            border-radius: 15px;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        /* --- Breadcrumbs --- */
+        .breadcrumb-option { padding: 25px 0; border-bottom: 1px solid #f0f0f0; background: var(--light-cream); }
+        .breadcrumb__text h4 { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 1.1rem; }
+        .breadcrumb__links a { color: var(--text); text-decoration: none; font-size: 13px; }
+        .breadcrumb__links span { font-size: 13px; color: #b7b7b7; }
+
+        /* --- Sidebar Styling --- */
+        .sidebar__title { 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            font-size: 14px; 
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            border-left: 3px solid var(--accent);
+            padding-left: 15px;
+        }
+        .sidebar__categories ul { list-style: none; padding: 0; }
+        .sidebar__categories li a { 
+            color: #777; text-decoration: none; font-size: 14px; 
+            display: block; padding: 8px 0; transition: var(--transition);
+        }
+        .sidebar__categories li a:hover { color: var(--accent); padding-left: 5px; }
+
+        /* --- Product Grid --- */
+        .product-item { margin-bottom: 40px; }
+        .product__img { 
+            position: relative; overflow: hidden; background: #fff; 
+            height: 350px; border: 1px solid #f8f8f8; border-radius: 8px;
+        }
+        .product__img img { width: 100%; height: 100%; object-fit: contain; padding: 30px; transition: var(--transition); }
+        .product-item:hover .product__img img { transform: scale(1.08); filter: brightness(0.95); }
+
+        .label { 
+            position: absolute; top: 20px; left: 20px; font-size: 10px; 
+            color: #fff; padding: 4px 12px; text-transform: uppercase; 
+            font-weight: 800; z-index: 5; letter-spacing: 1px;
+        }
+        .label.new { background: #1a1a1a; }
+        .label.sale { background: var(--accent); }
+
+        .product__hover { 
+            position: absolute; bottom: -60px; left: 0; width: 100%; 
+            display: flex; justify-content: center; gap: 10px;
+            transition: var(--transition); padding-bottom: 25px;
+        }
+        .product-item:hover .product__hover { bottom: 0; }
+
+        .icon-btn { 
+            width: 45px; height: 45px; background: #fff; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text); box-shadow: 0 8px 15px rgba(0,0,0,0.06); 
+            text-decoration: none; transition: var(--transition);
+        }
+        .icon-btn:hover { background: var(--accent); color: #fff; transform: translateY(-5px); }
+
+        .product__text { padding-top: 20px; text-align: center; }
+        .product__text h6 { font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--text); }
+        .product__price { font-weight: 800; font-size: 16px; color: var(--text); }
+        .product__price span { text-decoration: line-through; color: #bbb; margin-left: 10px; font-weight: 400; font-size: 13px; }
+
+        /* --- Footer --- */
+        footer { background: #111; color: #fff; padding: 80px 0 40px; }
+        .footer-link { color: #888; text-decoration: none; transition: 0.3s; }
+        .footer-link:hover { color: var(--accent); }
+
+        @media (max-width: 991px) {
+            .hero-section { text-align: center; padding: 60px 0; }
+            .hero-text { margin: 0 auto 30px; }
+            .product__img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CSS Global State Holders -->
+    <input type="checkbox" id="wish1" class="state-trigger wish-check" style="display:none">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">LK FASHIONS<span class="text-danger">.</span></a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <i class="bi bi-list fs-1"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/womens.html">Women's</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/mens.html">Men's</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Kids.html">Kids</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/COSMETICS.HTML">Cosmetics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/ACCESSORIES.HTML">Accessories</a></li>
+                </ul>
+            </div>
+
+            <div class="d-none d-lg-flex align-items-center gap-3">
+                <a href="#" class="text-dark fs-5"><i class="bi bi-search"></i></a>
+                <div class="position-relative">
+                    <i class="bi bi-heart fs-5"></i>
+                    <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle" style="font-size: 8px;">0</span>
+                </div>
+                <div class="position-relative">
+                    <i class="bi bi-bag fs-5"></i>
+                    <span class="badge rounded-pill bg-dark position-absolute top-0 start-100 translate-middle" style="font-size: 8px;">2</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-option">
+        <div class="container">
+            <div class="breadcrumb__text">
+                <h4>Cosmetics & Skincare</h4>
+                <div class="breadcrumb__links">
+                    <a href="index.html">Home</a>
+                    <i class="bi bi-chevron-right mx-2 small"></i>
+                    <span>Cosmetics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+
+    <!-- Premium Beauty Hero -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="hero-title">
+                        Pure <span style="color:#ca1515">Luminescence.</span><br>
+                        Beauty Defined.
+                    </h1>
+                    <p class="hero-text">
+                        Experience the intersection of nature and science. Our curated beauty collection delivers professional results with luxurious textures.
+                    </p>
+                    <a href="#shop-grid" class="btn btn-luxury">Shop Collection</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="/images/cosmetics/main.jpg" alt="Cosmetic Editorial" class="hero-img img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Main Shop Grid -->
+    <section id="shop-grid" class="shop py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3">
+                    <div class="shop__sidebar pe-lg-4">
+                        <div class="shop__sidebar__section">
+                            <div class="sidebar__title">Categories</div>
+                            <div class="sidebar__categories">
+                                <ul>
+                                    <li><a href="#">Skin Care Rituals</a></li>
+                                    <li><a href="#">Artistry Makeup</a></li>
+                                    <li><a href="#">Signature Fragrance</a></li>
+                                    <li><a href="#">Organic Hair Care</a></li>
+                                    <li><a href="#">Essential Bath & Body</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="shop__sidebar__section">
+                            <div class="sidebar__title">Luxury Brands</div>
+                            <div class="sidebar__categories">
+                                <ul>
+                                    <li><a href="#">Glow Bloom Professional</a></li>
+                                    <li><a href="#">Midnight Rose Paris</a></li>
+                                    <li><a href="#">Pure Nature Organic</a></li>
+                                    <li><a href="#">Urban Matte NYC</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="col-lg-9">
+                    <div class="row g-4">
+                        <!-- Product 1 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item">
+                                <div class="product__img">
+                                    <span class="label new">New</span>
+                                    <img src="/images/cosmetics/Lipstic.jpg" alt="Lipstick">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Matte Velvet Lipstick</h6>
+                                    <div class="product__price">$24.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item">
+                                <div class="product__img">
+                                    <img src="/images/cosmetics/face serum.jpg" alt="Serum">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Hydrating Glow Serum</h6>
+                                    <div class="product__price">$45.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item">
+                                <div class="product__img">
+                                    <span class="label sale">Sale</span>
+                                    <img src="/images/cosmetics/rose perfume.jpg" alt="Perfume">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Signature Rose EDP</h6>
+                                    <div class="product__price">$85.00 <span>$110.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item">
+                                <div class="product__img">
+                                    <img src="/images/cosmetics/brush set.jpg" alt="Brush Set">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Professional Brush Set</h6>
+                                    <div class="product__price">$32.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item">
+                                <div class="product__img">
+                                    <img src="/images/cosmetics/eyeshadow palette.jfif" alt="Eyeshadow">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Nude Artistry Palette</h6>
+                                    <div class="product__price">$38.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-item">
+                                <div class="product__img">
+                                    <img src="/images/cosmetics/Aloe Vera Night Cream.jfif" alt="Night Cream">
+                                    <div class="product__hover">
+                                        <a href="#" class="icon-btn"><i class="bi bi-heart"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-bag-plus"></i></a>
+                                        <a href="#" class="icon-btn"><i class="bi bi-eye"></i></a>
+                                    </div>
+                                </div>
+                                <div class="product__text">
+                                    <h6>Regenerating Night Cream</h6>
+                                    <div class="product__price">$29.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-md-4">
+                    <h4 class="fw-bold mb-4">LK FASHIONS.</h4>
+                    <p class="text-secondary">Premium editorial style for the modern individual. Redefining silhouettes since 2026.</p>
+                    <div class="d-flex gap-3 fs-5">
+                        <i class="bi bi-instagram"></i>
+                        <i class="bi bi-facebook"></i>
+                        <i class="bi bi-twitter-x"></i>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 offset-md-2">
+                    <h6 class="fw-bold mb-4">SHOP</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="womens.html" class="footer-link">Women</a></li>
+                        <li><a href="mens.html" class="footer-link">Men</a></li>
+                        <li><a href="kids.html" class="footer-link">Kids</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6 class="fw-bold mb-4">HELP</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Shipping</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="text-secondary small">&copy; 2026 LK FASHIONS. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
